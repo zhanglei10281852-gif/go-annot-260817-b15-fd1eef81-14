@@ -55,7 +55,7 @@ func (p *DisbursementProcessor) ProcessOnce(ctx context.Context) (int, error) {
 			continue
 		}
 		processed++
-		transferErr := p.transfer(context.Background(), appID, job.Amount)
+		transferErr := p.transfer(ctx, appID, job.Amount)
 		if ferr := p.sub.FinishAttempt(appID, transferErr); ferr != nil {
 			return processed, ferr
 		}
