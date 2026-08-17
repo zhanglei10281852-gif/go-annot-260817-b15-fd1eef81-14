@@ -1,0 +1,5 @@
+.git/
+**/*_test.go
+*.md
+Makefile
+.DS_Store
